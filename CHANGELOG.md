@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.26.0](https://github.com/growsurf/growsurf-typescript/compare/v1.25.1...v1.26.0) (2026-12-02)
+
+
+### Features
+
+* align campaign and participant models with the REST API ([a5170c2](https://github.com/growsurf/growsurf-typescript/commit/a5170c2db0702864180425a9609e391bb4637d35))
+
+
+### Bug Fixes
+
+* **deps:** patch TypeScript SDK lint tooling ([f635f3e](https://github.com/growsurf/growsurf-typescript/commit/f635f3e50ade74ad072dd1d10884b419fb50b4e4))
+
 ## [1.25.1](https://github.com/growsurf/growsurf-typescript/compare/v1.25.0...v1.25.1) (2026-11-27)
 
 
