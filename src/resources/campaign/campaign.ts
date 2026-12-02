@@ -229,13 +229,16 @@ export class CampaignResource extends APIResource {
   }
 
   /**
-   * Renders the program's current saved configuration into two preview images: the
-   * referrer window a participant sees, and the referred-friend experience. Use them
-   * to show a person what the draft looks like before anything launches. The images
-   * render GrowSurf's own preview, not the program's installed website, so they do
-   * not prove an installation. Each `url` is private and expires at `expiresAt`;
-   * capture again when you need a fresh view. Only the account owner's credential
-   * can capture screenshots, and the endpoint takes no request body.
+   * Renders the program's current saved configuration into two preview images: what
+   * a participant sees when they share, and what a referred friend sees. When the
+   * program uses GrowSurf-hosted pages, the images show those pages. Otherwise they
+   * show the GrowSurf window and the referred-friend experience on a sample page.
+   * If a hosted page cannot be loaded, that image shows the sample page instead.
+   * Use them to show a person what the draft looks like before anything launches.
+   * The images do not show the program's installed website, so they do not prove an
+   * installation. Each `url` is private and expires at `expiresAt`; capture again
+   * when you need a fresh view. Only the account owner's credential can capture
+   * screenshots, and the endpoint takes no request body.
    *
    * @example
    * ```ts
@@ -728,7 +731,12 @@ export interface CommissionStructure {
 
   approvalRequired?: boolean | null;
 
-  duration?: string | null;
+  /**
+   * How long commissions continue to be earned for a referred customer: `FOREVER`,
+   * `REPEATING`, or `ONCE`. Only applies when `event` is `SALE`. `null` for `CLICK` and
+   * `LEAD` commissions, which pay once per event.
+   */
+  duration?: 'FOREVER' | 'REPEATING' | 'ONCE' | null;
 
   durationInMonths?: number | null;
 
@@ -750,7 +758,10 @@ export interface CommissionStructure {
 
   introAmountISO?: string | null;
 
-  introDuration?: string | null;
+  /**
+   * How long the introductory rate applies: `REPEATING` or `ONCE`.
+   */
+  introDuration?: 'REPEATING' | 'ONCE' | null;
 
   introDurationInMonths?: number | null;
 
@@ -999,7 +1010,8 @@ export interface ReferralFlowScreenshotsResponse {
   expiresAt: string;
 
   /**
-   * One entry per view: the referrer window and the referred-friend experience.
+   * One entry per view: what a participant sees when they share, and what a
+   * referred friend sees.
    */
   screenshots: Array<ReferralFlowScreenshot>;
 }
@@ -2021,6 +2033,14 @@ export interface CampaignCreateMobileParticipantTokenParams {
   firstName?: string;
 
   ipAddress?: string;
+
+  /**
+   * The US state the person is in, as a two-letter code such as `FL`. Omit it or send `null` when
+   * unknown. A signup is refused with `STATE_RESTRICTED` when this state, or the state of the
+   * signup's location, is listed in `compliance.blockedUsStates`. Any other value is rejected with
+   * `400`.
+   */
+  usState?: string | null;
 
   /**
    * Affiliate programs only. Controls affiliate enrollment for a new participant. `true`

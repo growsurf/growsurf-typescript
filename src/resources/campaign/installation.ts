@@ -154,6 +154,7 @@ export interface CampaignInstallationInstructionSelections {
       | 'recurly'
       | 'paypal'
       | 'hubspot'
+      | 'highlevel'
       | 'salesforce'
       | 'klaviyo'
       | 'customerio'

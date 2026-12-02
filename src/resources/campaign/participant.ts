@@ -1613,6 +1613,14 @@ export interface ParticipantAddParams {
   ipAddress?: string;
 
   /**
+   * The US state the person is in, as a two-letter code such as `FL`. Omit it or send `null` when
+   * unknown. A signup is refused with `STATE_RESTRICTED` when this state, or the state of the
+   * signup's location, is listed in `compliance.blockedUsStates`. Any other value is rejected with
+   * `400`.
+   */
+  usState?: string | null;
+
+  /**
    * Places the new participant in this group (`grp_…`), or in Default with `null`. This is a manual
    * placement, so the groups' email and domain rules do not apply to them. Applied only when this
    * request creates the participant; to move an existing participant, use Update participant. An ID
