@@ -76,6 +76,8 @@ export interface CampaignOptions {
   referralCookieWindowDays?: 1 | 3 | 7 | 14 | 30 | 60 | 90 | 180 | 365 | 400;
   referralCreditWindowDays?: 1 | 3 | 7 | 14 | 30 | 60 | 90 | 180 | 365 | null;
   payoutThreshold?: number | null;
+  /** US state restrictions. The states the program is not available in. */
+  compliance?: CampaignOptionsCompliance;
   fraud?: CampaignOptionsFraud;
   taxDocumentation?: CampaignOptionsTaxDocumentation;
   notificationEmails?: CampaignOptionsNotificationEmails;
@@ -105,6 +107,21 @@ export interface CampaignOptionsFraud {
   maxSignupsPerIp2Min?: number;
   maxSignupsPerIp10Min?: number;
   recaptcha?: CampaignOptionsRecaptcha;
+}
+
+/**
+ * US state restrictions for the program.
+ */
+export interface CampaignOptionsCompliance {
+  /**
+   * US states the program is not available in, as two-letter codes such as `FL`. Only the 50
+   * states are accepted (no DC or territories). Codes are case-insensitive and stored in
+   * uppercase; an unknown code is rejected with `400`. Replaces the whole list. Send an empty
+   * array to make the program available in every state. A signup from a listed state is refused
+   * with `STATE_RESTRICTED`. The Terms and FAQ get a plain line naming these states; the API
+   * updates that line when the list changes, and leaves a line you have edited.
+   */
+  blockedUsStates?: string[];
 }
 
 export interface CampaignOptionsTaxDocumentation {
@@ -225,6 +242,7 @@ export declare namespace Options {
   export {
     type CampaignOptions as CampaignOptions,
     type CampaignOptionsBaseLanguageTranslation as CampaignOptionsBaseLanguageTranslation,
+    type CampaignOptionsCompliance as CampaignOptionsCompliance,
     type CampaignOptionsFraud as CampaignOptionsFraud,
     type CampaignOptionsFraudUpdate as CampaignOptionsFraudUpdate,
     type CampaignOptionsLanguages as CampaignOptionsLanguages,

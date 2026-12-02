@@ -99,7 +99,7 @@ export type CampaignDesign = {
   header?: CampaignDesignOpenSection;
   stats?: CampaignDesignOpenSection;
   share?: CampaignDesignOpenSection;
-  signup?: CampaignDesignOpenSection;
+  signup?: CampaignDesignSignup;
   login?: ParticipantLoginDesign;
   payoutDestinationConfirmation?: PayoutDestinationConfirmationDesign;
   countryLabels?: Record<string, string | null>;
@@ -139,6 +139,24 @@ export type CampaignDesign = {
 
 /** A design section whose nested fields are intentionally open in the REST contract. */
 export type CampaignDesignOpenSection = Record<string, unknown>;
+
+export type CampaignDesignSignup = {
+  /**
+   * Messages shown in place of the signup form.
+   */
+  messages?: CampaignDesignSignupMessages;
+  [key: string]: unknown;
+};
+
+export type CampaignDesignSignupMessages = {
+  /**
+   * Shown to a person in a blocked US state (see `compliance.blockedUsStates`) instead of the
+   * signup form. Send `null` or an empty string to clear it and show the default for the program
+   * type: "Sorry, our referral program isn’t available in your state." for referral programs, or
+   * "Sorry, our affiliate program isn’t available in your state." for affiliate programs.
+   */
+  stateBlocked?: string | null;
+};
 
 /** Participant sign-in text. */
 export type ParticipantLoginDesign = {
@@ -592,6 +610,8 @@ export declare namespace Design {
     type CampaignDesignReferredExperience as CampaignDesignReferredExperience,
     type CampaignDesignResources as CampaignDesignResources,
     type CampaignDesignResourcesIcon as CampaignDesignResourcesIcon,
+    type CampaignDesignSignup as CampaignDesignSignup,
+    type CampaignDesignSignupMessages as CampaignDesignSignupMessages,
     type CampaignDesignTheme as CampaignDesignTheme,
     type CampaignDesignTrafficInsights as CampaignDesignTrafficInsights,
     type CampaignDesignTrafficInsightsBreakdown as CampaignDesignTrafficInsightsBreakdown,
