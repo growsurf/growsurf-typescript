@@ -417,9 +417,8 @@ export class CampaignResource extends APIResource {
   }
 
   /**
-   * Re-sends a pending invite with a fresh accept link (the previous link stops
-   * working). Resends are rate limited per invite; retry after a few minutes if a
-   * resend was just sent.
+   * Resends a pending invite with a new link. The previous link stops working.
+   * Wait at least 10 minutes between sends.
    *
    * @example
    * ```ts
@@ -1880,7 +1879,7 @@ export interface AffiliateInvite {
   /**
    * When the invite was created, in Unix milliseconds.
    */
-  createdAt?: number;
+  createdAt?: number | null;
 
   /**
    * Invitee email address.
@@ -1890,7 +1889,7 @@ export interface AffiliateInvite {
   /**
    * When the emailed accept link stops working, in Unix milliseconds.
    */
-  expiresAt?: number;
+  expiresAt?: number | null;
 
   /**
    * Invitee first name, when provided.
@@ -1905,7 +1904,7 @@ export interface AffiliateInvite {
   /**
    * When the invite email was last sent, in Unix milliseconds.
    */
-  lastSentAt?: number;
+  lastSentAt?: number | null;
 
   /**
    * When the invite was revoked, in Unix milliseconds. `null` unless revoked.
