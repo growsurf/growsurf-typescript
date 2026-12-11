@@ -2025,72 +2025,7 @@ export interface CampaignUpdateParams {
   status?: 'IN_PROGRESS' | 'COMPLETE';
 }
 
-export interface CampaignCreateMobileParticipantTokenParams {
-  email: string;
-
-  fingerprint?: string;
-
-  firstName?: string;
-
-  ipAddress?: string;
-
-  /**
-   * The US state the person is in, as a two-letter code such as `FL`. Omit it or send `null` when
-   * unknown. A signup is refused with `STATE_RESTRICTED` when this state, or the state of the
-   * signup's location, is listed in `compliance.blockedUsStates`. Any other value is rejected with
-   * `400`.
-   */
-  usState?: string | null;
-
-  /**
-   * Affiliate programs only. Controls affiliate enrollment for a new participant. `true`
-   * enrolls the participant with `affiliateStatus: APPROVED`; `false` creates a
-   * non-affiliate without `affiliateStatus`. Existing participants are returned
-   * unchanged.
-   */
-  isAffiliate?: boolean;
-
-  /**
-   * The language of the participant's portal and program emails. Stored when it is one
-   * of the program's languages. A regional tag maps to its language (for example,
-   * `fr-BE` is stored as `fr`). Any other value is ignored and the program's base
-   * language applies. Applied only when this request creates the participant.
-   */
-  language?: ParticipantAPI.Language;
-
-  lastName?: string;
-
-  /**
-   * Shallow custom metadata object.
-   */
-  metadata?: { [key: string]: unknown };
-
-  /**
-   * Optional app-install scoped identifier for native mobile anti-fraud. Recommended
-   * for mobile participant creation and mobile participant token flows. The official
-   * mobile SDKs generate this as a lowercase UUID.
-   */
-  mobileInstanceId?: string;
-
-  /**
-   * Referral credit status; only meaningful when `referredBy` resolves to a referrer.
-   * When omitted, it is derived from the program's referral trigger (`CREDIT_AWARDED`,
-   * `CREDIT_PENDING`, or `CREDIT_EXPIRED`), and left unset when no referrer resolves.
-   */
-  referralStatus?: 'CREDIT_PENDING' | 'CREDIT_AWARDED';
-
-  /**
-   * When the participant was referred, in Unix milliseconds. Used only with a valid
-   * `referredBy`. If you omit `referralStatus`, GrowSurf compares this time with the
-   * program's referral credit window to set it. Defaults to the time of the request.
-   */
-  referredAt?: number | null;
-
-  /**
-   * Referrer participant ID or email address.
-   */
-  referredBy?: string;
-}
+export interface CampaignCreateMobileParticipantTokenParams extends ParticipantAddParams {}
 
 export interface CampaignListCommissionsParams {
   /**
