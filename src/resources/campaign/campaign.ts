@@ -665,6 +665,12 @@ export namespace Campaign {
       | 'ROCKET'
       | null;
 
+    /**
+     * The group this reward belongs to (`grp_…`), or `null` for Default. A participant
+     * earns only their own group's rewards.
+     */
+    groupId?: string | null;
+
     imageUrl?: string | null;
 
     /**
@@ -863,7 +869,7 @@ export namespace ParticipantPayoutList {
 
     createdAt: number;
 
-    currencyISO: string;
+    currencyISO: string | null;
 
     participantId: string;
 

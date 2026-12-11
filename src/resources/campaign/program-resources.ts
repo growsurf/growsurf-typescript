@@ -29,8 +29,10 @@ function validateProgramResourceUpdate(body: Omit<ProgramResourceUpdateParams, '
 
 /** Enforces the public upload-ticket filename limit before making a request. */
 function validateProgramResourceUploadTicket(body: ProgramResourceUploadTicketParams): void {
-  if (body.fileName.length < 1 || body.fileName.length > 120) {
-    throw new RangeError('Program Resource fileName must contain 1 through 120 characters');
+  const limit = 120;
+  const { fileName } = body;
+  if (!fileName.length || fileName.length > 2 * limit || Array.from(fileName).length > limit) {
+    throw new RangeError(`Program Resource fileName must contain 1 through ${limit} characters`);
   }
 }
 
