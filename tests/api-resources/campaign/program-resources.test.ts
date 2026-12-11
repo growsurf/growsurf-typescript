@@ -89,12 +89,21 @@ describe('resource program resources', () => {
   });
   test('sends a 120-code-point upload filename including an emoji', async () => {
     const fileName = `${'a'.repeat(115)}🐬.pdf`;
-    const fetch = jest.fn(async () => new Response('{}', { headers: { 'Content-Type': 'application/json' } }));
+    const fetch = jest.fn(
+      async () => new Response('{}', { headers: { 'Content-Type': 'application/json' } }),
+    );
     const sdk = new Growsurf({ apiKey: 'test', fetch });
-    await sdk.campaign.resources.createUploadTicket('id', { fileName, mimeType: 'application/pdf', bytes: 42 });
-    expect(fetch).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({
-      body: JSON.stringify({ fileName, mimeType: 'application/pdf', bytes: 42 }),
-    }));
+    await sdk.campaign.resources.createUploadTicket('id', {
+      fileName,
+      mimeType: 'application/pdf',
+      bytes: 42,
+    });
+    expect(fetch).toHaveBeenCalledWith(
+      expect.anything(),
+      expect.objectContaining({
+        body: JSON.stringify({ fileName, mimeType: 'application/pdf', bytes: 42 }),
+      }),
+    );
   });
   test.skip('create', async () => {
     await client.campaign.resources.create('id', {
