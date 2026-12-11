@@ -802,7 +802,7 @@ export namespace ParticipantCommissionList {
 
     amount: number | null;
 
-    createdAt: number;
+    createdAt: number | null;
 
     currencyISO: string;
 
@@ -867,7 +867,7 @@ export namespace ParticipantPayoutList {
 
     commissionIds: Array<string>;
 
-    createdAt: number;
+    createdAt: number | null;
 
     currencyISO: string | null;
 
@@ -913,7 +913,7 @@ export namespace ReferralList {
   export interface Referral {
     id: string;
 
-    createdAt: number;
+    createdAt: number | null;
 
     email: string;
 
@@ -921,7 +921,7 @@ export namespace ReferralList {
 
     referredBy: string;
 
-    updatedAt: number;
+    updatedAt: number | null;
 
     firstName?: string | null;
 
