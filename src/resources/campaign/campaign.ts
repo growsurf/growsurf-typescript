@@ -1616,8 +1616,7 @@ export namespace CampaignRetrieveAnalyticsResponse {
   }
 
   /**
-   * Derived referral rates, each a ratio in the range 0–1 (0 when its denominator is
-   * 0).
+   * Referral rates can exceed 1. A rate is 0 when its denominator is 0.
    */
   export interface Rates {
     /**
