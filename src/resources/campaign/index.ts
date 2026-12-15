@@ -158,6 +158,7 @@ export {
 export {
   Design,
   type CampaignDesign,
+  type CampaignDesignOfferPopupField,
   type CampaignDesignResources,
   type CampaignDesignResourcesIcon,
   type DesignUpdateParams,

@@ -6,6 +6,7 @@ import * as CommissionAPI from './commission';
 import * as DesignAPI from './design';
 import {
   CampaignDesign,
+  CampaignDesignOfferPopupField,
   CampaignDesignResources,
   CampaignDesignResourcesIcon,
   Design as DesignAPIDesign,
@@ -2522,6 +2523,7 @@ export declare namespace CampaignResource {
   export {
     DesignAPIDesign as Design,
     type CampaignDesign as CampaignDesign,
+    type CampaignDesignOfferPopupField as CampaignDesignOfferPopupField,
     type CampaignDesignResources as CampaignDesignResources,
     type CampaignDesignResourcesIcon as CampaignDesignResourcesIcon,
     type DesignUpdateParams as DesignUpdateParams,

@@ -208,6 +208,16 @@ export type PayoutDestinationConfirmationDesign = {
   errorMessages?: PayoutDestinationConfirmationErrorMessages;
 };
 
+export type CampaignDesignOfferPopupField = {
+  key: string;
+  type: 'text' | 'textarea' | 'number' | 'dropdown' | 'radio' | 'checkbox' | (string & {});
+  label: string;
+  isRequired: boolean;
+  title?: string;
+  placeholder?: string;
+  options?: string[];
+};
+
 /** A How it works step on the hosted offer page. */
 export type CampaignDesignOfferPageStep = {
   text?: string;
@@ -239,6 +249,11 @@ export type CampaignDesignReferredExperience = {
   offerPopupSecondaryLinkUrl?: string | null;
   isOfferPopupOverlayDimmed?: boolean;
   offerPopupEmailPlaceholder?: string | null;
+  /**
+   * To replace the visible Claim Offer fields, send 1–53 fields in display order. Include
+   * exactly one required `email` field. Use `text` for `email`, `firstName`, and `lastName`.
+   */
+  offerPopupFields?: CampaignDesignOfferPopupField[];
   offerPopupPromoCodeCopyLabel?: string | null;
   offerPopupSubmitError?: string | null;
   /** HTML shown beside the popup on its hosted offer page. */
@@ -603,6 +618,7 @@ export type DesignUpdateParams = CampaignDesign;
 export declare namespace Design {
   export {
     type CampaignDesign as CampaignDesign,
+    type CampaignDesignOfferPopupField as CampaignDesignOfferPopupField,
     type CampaignDesignOfferPopupTheme as CampaignDesignOfferPopupTheme,
     type CampaignDesignOfferPageLink as CampaignDesignOfferPageLink,
     type CampaignDesignOfferPageStep as CampaignDesignOfferPageStep,
